@@ -542,11 +542,11 @@ a.item:hover, button.item:hover { border-color: var(--ink); }
 .fr-top { display: flex; align-items: center; gap: 12px; padding: 12px 10px 10px 14px; }
 .fr-ava svg { border-radius: 50%; border: 2px solid var(--ink); background: var(--paper2); display: block; }
 .fr-top b { font-family: var(--serif); font-size: 18px; }
-.fr-btns { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1.5px solid var(--line); }
-.fr-btns button { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 2px; font-size: 11.5px; font-weight: 800; color: var(--ink); line-height: 1.15; text-align: center; }
+.fr-btns { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1.5px solid var(--line); }
+.fr-btns button { position: relative; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 10px 2px; font-size: 11.5px; font-weight: 800; color: var(--ink); line-height: 1.15; text-align: center; }
 .fr-btns button + button { border-left: 1.5px solid var(--line); }
-.fr-btns button:nth-child(1) .ic { color: var(--ok); } .fr-btns button:nth-child(2) .ic { color: var(--plum); }
-.fr-btns button:nth-child(3) .ic { color: var(--coral); } .fr-btns button:nth-child(4) .ic { color: var(--teal); }
+.fr-btns button:nth-child(1) .ic { color: var(--coral); } .fr-btns button:nth-child(2) .ic { color: var(--ok); }
+.fr-btns button:nth-child(3) .ic { color: var(--plum); } .fr-btns button:nth-child(4) .ic { color: var(--coral); } .fr-btns button:nth-child(5) .ic { color: var(--teal); }
 .fr-btns button:active { background: #2b25400d; }
 .rank-list { background: var(--paper); border: 1.5px solid var(--line); border-radius: 18px; overflow: hidden; }
 .rank-row { display: flex; align-items: center; gap: 10px; padding: 9px 14px; }
@@ -714,6 +714,60 @@ a.item:hover, button.item:hover { border-color: var(--ink); }
 @keyframes scanbeam { from { top: 4px; } to { top: 108px; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 
+/* ---------- Chat ---------- */
+.fr-btns .badge-n { position: absolute; top: 4px; right: 6px; min-width: 18px; height: 18px; font-size: 10.5px; font-style: normal; }
+.fs-n { position: absolute; top: -2px; right: 2px; font-style: normal; }
+.msg.text .msg-txt { color: var(--mut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+.modal.chat-m { display: flex; flex-direction: column; max-height: 92vh; }
+.chat-h { display: flex; align-items: center; gap: 10px; padding-right: 44px; padding-bottom: 10px; border-bottom: 1.5px solid var(--line); }
+.chat-h svg { border-radius: 50%; border: 2px solid var(--ink); background: var(--paper); flex-shrink: 0; }
+.chat-list { flex: 1; min-height: 180px; max-height: 52vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 12px 2px; -webkit-overflow-scrolling: touch; }
+.chat-day { align-self: center; font-size: 11.5px; font-weight: 800; color: var(--mut); background: var(--desk); padding: 2px 10px; border-radius: 99px; margin: 6px 0 2px; }
+.bub { max-width: 78%; padding: 8px 12px 6px; border-radius: 18px; font-size: 15.5px; line-height: 1.35; white-space: pre-wrap; overflow-wrap: anywhere; }
+.bub small { display: block; text-align: right; font-size: 10.5px; opacity: .65; margin-top: 2px; }
+.bub.they { align-self: flex-start; background: var(--paper2); border: 1.5px solid var(--line); border-bottom-left-radius: 6px; }
+.bub.me { align-self: flex-end; background: var(--plum); color: #fff; border-bottom-right-radius: 6px; }
+.bub.emo { background: none; border: 0; font-size: 38px; padding: 0 4px; }
+.bub.emo small { color: var(--mut); opacity: 1; }
+.chat-empty { margin: auto; text-align: center; }
+.chat-warn { background: #f2b13426; border-radius: 12px; padding: 8px 12px; margin-bottom: 8px; }
+.chat-quick { display: flex; gap: 4px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
+.chat-quick button { font-size: 22px; padding: 4px 7px; border-radius: 12px; background: var(--desk); flex-shrink: 0; }
+.chat-in { display: flex; gap: 8px; }
+.chat-in input { border-radius: 99px; font-size: 16px; }
+.chat-in .btn { border-radius: 50%; width: 46px; height: 46px; padding: 0; flex-shrink: 0; display: grid; place-items: center; }
+
+/* ---------- Lern- & Ordnungspass ---------- */
+.pass-teaser { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; color: var(--ink); }
+.pt-ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: #3a2f6b; color: #f2d48a; flex-shrink: 0; }
+.pt-st { display: flex; gap: 2px; font-size: 18px; margin-top: 3px; }
+.pass { border-radius: 18px; overflow: hidden; border: 2px solid var(--ink); background: #fbf6ea; color: #2b2540; box-shadow: 0 4px 0 var(--ink); }
+.pass-cover { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: #3a2f6b; color: #f2d48a;
+  background-image: repeating-linear-gradient(135deg, #ffffff08 0 6px, transparent 6px 12px); }
+.pass-cover small { display: block; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; opacity: .8; font-weight: 800; }
+.pass-cover b { font-family: var(--serif); font-size: 20px; }
+.pc-logo { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #f2d48a; display: grid; place-items: center; }
+.pass-id { display: flex; gap: 14px; padding: 14px 16px; border-bottom: 1.5px dashed #d8ccb2; }
+.pass-photo { border: 2px solid #2b2540; border-radius: 10px; background: #fff; padding: 2px; align-self: flex-start; transform: rotate(-2deg); }
+.pass-fields { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.pass-fields small, .pp-rows small { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; color: #776f8c; font-weight: 800; }
+.pass-fields b { font-size: 15px; }
+.pass-page { padding: 14px 16px; border-bottom: 1.5px dashed #d8ccb2; }
+.pp-h { display: flex; align-items: center; gap: 8px; }
+.pp-h span { font-size: 20px; } .pp-h b { font-family: var(--serif); font-size: 18px; flex: 1; } .pp-h small { font-size: 12px; font-weight: 800; color: #776f8c; }
+.pp-rows { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 10px 0 12px; }
+.pp-rows b { font-size: 16px; }
+.stamps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px 6px; }
+.pstamp { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 3px; font-size: 10.5px; line-height: 1.15; color: #9a92ad; }
+.pstamp b { font-weight: 800; }
+.st-ring { width: 54px; height: 54px; border-radius: 50%; border: 2px dashed #cfc4ad; display: grid; place-items: center; font-size: 24px; color: #cfc4ad; }
+.pstamp.got { color: #2b2540; }
+.learn .pstamp.got .st-ring { --sc: #6a5acd; } .order .pstamp.got .st-ring { --sc: #2f6f6a; }
+.pstamp.got .st-ring { border: 3px double var(--sc); background: color-mix(in srgb, var(--sc) 10%, transparent); transform: rotate(var(--rot)); box-shadow: inset 0 0 0 3px #fbf6ea, inset 0 0 0 4px var(--sc); }
+.pstamp small { font-size: 10px; font-weight: 800; }
+.pass-mrz { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; letter-spacing: .12em; padding: 10px 16px; color: #5c5570; background: #f3ecdb; word-break: break-all; line-height: 1.6; }
+@media (max-width: 380px) { .stamps { grid-template-columns: repeat(3, 1fr); } }
+
 </style>
 </head>
 <body>
@@ -762,6 +816,9 @@ window.FIREBASE_CONFIG = {
 (function () {
   "use strict";
   const P = {
+    chat: '<path d="M4.5 6.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H11l-4.5 3.5v-3.5h0a2 2 0 0 1-2-2z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/>',
+    compass: '<circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
+    pass: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8.5 16.5h7"/>',
     home: '<path d="M4 11.5 12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/>',
     binder: '<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5v17"/><circle cx="7" cy="8" r=".6"/><circle cx="7" cy="12" r=".6"/><circle cx="7" cy="16" r=".6"/><path d="M12 8h4M12 11.5h3"/>',
     path: '<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
@@ -912,11 +969,12 @@ window.FIREBASE_CONFIG = {
       meds: [],
       medLog: {},
       grades: [],
-      game: { flames: 0, xp: 0, streak: 0, best: 0, lastGoal: null, dayXp: {}, freezes: 0, owned: [], badges: {}, stats: { answered: 0, correct: 0, scans: 0, tasks: 0, focus: 0, tests: 0, focusN: 0, wilted: 0 }, lostStreak: 0 },
+      game: { flames: 0, xp: 0, streak: 0, best: 0, lastGoal: null, dayXp: {}, freezes: 0, owned: [], badges: {}, stats: { answered: 0, correct: 0, scans: 0, tasks: 0, focus: 0, tests: 0, focusN: 0, wilted: 0, hw: 0, chores: 0, msgs: 0 }, lostStreak: 0 },
       friends: [],
       events: [],
       chores: [],
       choreLog: {},
+      chats: {},
       updatedAt: 0
     };
   }
@@ -1044,8 +1102,41 @@ window.FIREBASE_CONFIG = {
     }
   }
 
+  /* ---------- Lern- & Ordnungspass: Zahlen und Stempel ---------- */
+  // st = Zahlen aus passInfo (so lassen sich auch Pässe von Freunden anzeigen)
+  const STAMPS = [
+    { id: "l_q1", cat: "learn", ic: "✏️", name: "Erste Frage", n: (s) => s.answered, goal: 1 },
+    { id: "l_q100", cat: "learn", ic: "🧠", name: "100 Fragen", n: (s) => s.answered, goal: 100 },
+    { id: "l_steps", cat: "learn", ic: "✅", name: "25 Lernschritte", n: (s) => s.steps, goal: 25 },
+    { id: "l_path", cat: "learn", ic: "🗺️", name: "Lernweg geschafft", n: (s) => s.paths, goal: 1 },
+    { id: "l_goal", cat: "learn", ic: "🎯", name: "10× Tagesziel", n: (s) => s.goals, goal: 10 },
+    { id: "l_s7", cat: "learn", ic: "🔥", name: "7 Tage am Stück", n: (s) => s.best, goal: 7 },
+    { id: "l_s30", cat: "learn", ic: "👑", name: "30 Tage am Stück", n: (s) => s.best, goal: 30 },
+    { id: "l_trees", cat: "learn", ic: "🌳", name: "10 Bäume", n: (s) => s.trees, goal: 10 },
+    { id: "o_scan", cat: "order", ic: "📸", name: "Erstes Blatt", n: (s) => s.scans, goal: 1 },
+    { id: "o_scan25", cat: "order", ic: "🗂️", name: "25 Blätter abgeheftet", n: (s) => s.scans, goal: 25 },
+    { id: "o_hefter", cat: "order", ic: "📚", name: "5 Hefter", n: (s) => s.hefter, goal: 5 },
+    { id: "o_week", cat: "order", ic: "🗓️", name: "Stundenplan steht", n: (s) => s.lessons, goal: 10 },
+    { id: "o_hw", cat: "order", ic: "📝", name: "10 Hausaufgaben", n: (s) => s.hw, goal: 10 },
+    { id: "o_test", cat: "order", ic: "📌", name: "3 Tests eingetragen", n: (s) => s.tests, goal: 3 },
+    { id: "o_ch10", cat: "order", ic: "🧹", name: "10× Haushalt", n: (s) => s.chores, goal: 10 },
+    { id: "o_ch50", cat: "order", ic: "🏠", name: "Haushalts-Profi", n: (s) => s.chores, goal: 50 }
+  ];
+  function passInfo(X = S) {
+    const g = X.game, st = g.stats;
+    return {
+      answered: st.answered || 0, correct: st.correct || 0, steps: st.tasks || 0, focus: st.focus || 0, trees: st.focusN || 0,
+      best: g.best || 0, streak: g.streak || 0,
+      goals: Object.values(g.dayXp || {}).filter((v) => v >= (X.settings.dailyGoal || 30)).length,
+      paths: (X.tests || []).filter((t) => (t.plan || []).length && t.plan.every((p) => p.done)).length,
+      scans: st.scans || 0, hefter: (X.subjects || []).length, hw: st.hw || 0, chores: st.chores || 0, tests: st.tests || 0,
+      lessons: Object.values(X.timetable || {}).reduce((a, d) => a + (d || []).filter((c) => c && c.sub).length, 0),
+      since: (X.profile && X.profile.created) || U.today()
+    };
+  }
+
   window.U = U;
-  window.Store = { get S() { return S; }, set S(v) { S = v; }, save, replace, fresh, IDB, SUBJECTS, PERIODS, level, addFlames, checkStreak, checkBadges, BADGES, events, onChange: (f) => listeners.push(f), KEY };
+  window.Store = { get S() { return S; }, set S(v) { S = v; }, save, replace, fresh, IDB, SUBJECTS, PERIODS, level, addFlames, checkStreak, checkBadges, BADGES, STAMPS, passInfo, events, onChange: (f) => listeners.push(f), KEY };
 })();
 
 </script>
@@ -1856,7 +1947,7 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
       await this.db.collection("kompass_public").doc(this.user.uid).set({
         name: S.profile.name || "Schüler*in", avatar: S.profile.avatar || null, grade: S.profile.grade || null,
         streak: S.game.streak, best: S.game.best, xp: S.game.xp, level: lv.lvl, week: wk, lastGoal: S.game.lastGoal || null,
-        trees: S.game.stats.focusN || 0, code: this.code(this.user.uid), updatedAt: Date.now()
+        trees: S.game.stats.focusN || 0, pass: Store.passInfo(S), code: this.code(this.user.uid), updatedAt: Date.now()
       }, { merge: true });
     },
     async findByCode(code) {
@@ -2666,6 +2757,7 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
     const list = testId && testId !== "null" ? S().tests.find((x) => x.id === testId).plan : S().tasks;
     const p = list.find((x) => x.id === pid);
     p.done = !p.done;
+    if (p.hw) S().game.stats.hw = Math.max(0, (S().game.stats.hw || 0) + (p.done ? 1 : -1));
     if (p.done) { S().game.stats.tasks++; Store.addFlames(10, "Aufgabe erledigt"); toast("+10 Flammen – erledigt!"); }
     else S().game.stats.tasks = Math.max(0, S().game.stats.tasks - 1);
     save(); K.render();
@@ -3204,6 +3296,7 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
     // alte Einträge aufräumen (älter als 14 Tage)
     Object.keys(log).forEach((k) => { if (U.diffDays(k, U.today()) > 14) log[k] = undefined; });
     save();
+    S().game.stats.chores = Math.max(0, (S().game.stats.chores || 0) + (d[id] ? 1 : -1));
     if (d[id] && dayView === U.today()) { Store.addFlames(2, "Haushalt"); toast("🧹 Erledigt – +2 Flammen"); }
     K.render();
   };
@@ -3426,10 +3519,12 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
         <div class="stat">${I("spark", 22)}<b>${g.flames}</b><small>Flammen</small></div>
         <div class="stat">${I("island", 22)}<b>${g.stats.focusN || 0}</b><small>Bäume</small></div>
       </div>
+      ${(() => { const pi = Store.passInfo(), got = Store.STAMPS.filter((s) => s.n(pi) >= s.goal); return `<button class="card pass-teaser mt" onclick="K.pass()"><span class="pt-ic">${I("pass", 30)}</span><div class="grow"><b>Mein Lern- & Ordnungspass</b><div class="xs muted">${got.length} von ${Store.STAMPS.length} Stempeln gesammelt</div><div class="pt-st">${got.slice(-6).map((s) => `<span>${s.ic}</span>`).join("") || '<span class="muted xs">Noch keine – der erste kommt schnell!</span>'}</div></div>${I("next", 18)}</button>`; })()}
       <div class="card mt"><p class="eyebrow">Deine Woche</p><h3>Flammen pro Tag</h3><div class="week-bars">${last7.map((d) => { const v = g.dayXp[d] || 0; return `<div class="wb${v >= S().settings.dailyGoal ? " hit" : ""}"><div class="wb-b" style="height:${Math.max(4, (v / max) * 100)}%"><span>${v || ""}</span></div><small>${U.WD[U.weekday(d)]}</small></div>`; }).join("")}</div>
         <div class="row gap wrap sm muted mt-s"><span>✏️ ${g.stats.answered} Fragen (${acc}% richtig)</span><span>📸 ${g.stats.scans} Scans</span><span>✅ ${g.stats.tasks} Lernschritte</span><span>⏱️ ${g.stats.focus} Min. Fokus</span></div></div>
       <div class="me-actions mt">
         <button class="ma" onclick="K.editAvatar()">${I("me", 26)}<span>Figur</span></button>
+        <button class="ma" onclick="K.pass()">${I("pass", 26)}<span>Pass</span></button>
         <button class="ma" onclick="K.shop()">${I("shop", 26)}<span>Shop</span></button>
         <a class="ma" href="#/freunde">${I("users", 26)}<span>Freunde</span></a>
         <a class="ma" href="#/woche">${I("week", 26)}<span>Stundenplan</span></a>
@@ -3495,7 +3590,7 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
     watchKey = key;
     unwatch = Cloud.watch(S().friends, (f, msgs) => {
       if (f) { friendCache = (friendCache || []).filter((x) => x.uid !== f.uid).concat([f]); }
-      else cheerCache = msgs;
+      else { cheerCache = msgs; if (chatUid && absorbChat(chatUid) && chatDraw) chatDraw(); }
       liveRefresh();
     });
   }
@@ -3519,7 +3614,7 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
     const unread = cheerCache.length;
     return `<section id="fstrip" class="fstrip"><div class="row between"><h2 class="sec">Freunde${unread ? ` <span class="badge-n">${unread}</span>` : ""}</h2><a class="sm" href="#/freunde">Alle ${I("next", 14)}</a></div>
       ${live.length ? `<div class="live-line">${I("clock", 16)} <b>${live.map((f) => e(f.name)).join(", ")}</b> ${live.length === 1 ? "lernt" : "lernen"} gerade – <button class="linkish" onclick="K.joinFocus('${live[0].uid}')">mitlernen</button></div>` : ""}
-      <div class="fs-row">${fr.map((f) => `<a class="fs-ava${learning(f) ? " live" : ""}" href="#/freunde">${Avatar.svg(f.avatar, 54)}<span>${e((f.name || "").split(" ")[0])}</span>${learning(f) ? '<i class="fs-dot"></i>' : ""}</a>`).join("")}
+      <div class="fs-row">${fr.map((f) => `<a class="fs-ava${learning(f) ? " live" : ""}" href="javascript:void K.chat('${f.uid}')">${Avatar.svg(f.avatar, 54)}<span>${e((f.name || "").split(" ")[0])}</span>${learning(f) ? '<i class="fs-dot"></i>' : ""}${unreadFrom(f.uid) ? `<i class="badge-n fs-n">${unreadFrom(f.uid)}</i>` : ""}</a>`).join("")}
         <a class="fs-ava add" href="#/freunde"><span class="fs-plus">${I("plus", 24)}</span><span>Hinzufügen</span></a></div></section>`;
   }
   K.friendStrip = friendStrip;
@@ -3537,14 +3632,18 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
       return `<div class="msg res ${res}"><span class="msg-ic">${res === "win" ? "🏆" : res === "draw" ? "🤝" : "💪"}</span><div class="grow"><b>${e(c.name)}</b> hat dein Duell „${e(c.title)}“ gespielt: <b>${c.their} : ${c.score}</b> für dich<div class="xs">${res === "win" ? "Du hast gewonnen!" : res === "draw" ? "Unentschieden!" : "Diesmal knapp verloren – Revanche?"}</div></div>
         ${res === "win" ? `<button class="btn sm" onclick="K.claimDuel('${c.id}')">+15 ${I("spark", 14)}</button>` : `<button class="btn sm ghost" onclick="K.duel('${c.from}')">Revanche</button>`}${x}</div>`;
     }
-    return `<div class="msg cheer"><span class="msg-ic">${e(c.emoji || "🔥")}</span><div class="grow"><b>${e(c.name)}</b> feuert dich an! ${when}</div><button class="btn sm ghost" onclick="K.cheer('${c.from}')">Zurück</button>${x}</div>`;
+    if (c.type === "text") {
+      const n = unreadFrom(c.from);
+      return `<div class="msg text"><span class="msg-ic">💬</span><div class="grow"><b>${e(c.name)}</b>${n > 1 ? ` <span class="badge-n">${n}</span>` : ""}<div class="sm msg-txt">${e(String(c.text || "").slice(0, 120))}</div>${isFriend(c.from) ? "" : '<div class="xs muted">Nicht in deiner Freundesliste</div>'}</div><button class="btn sm" onclick="K.chat('${c.from}')">${isFriend(c.from) ? "Antworten" : "Öffnen"}</button>${x}</div>`;
+    }
+    return `<div class="msg cheer"><span class="msg-ic">${e(c.emoji || "🔥")}</span><div class="grow"><b>${e(c.name)}</b> ${c.emoji === "👋" ? "hat dich als Freund*in hinzugefügt!" : "feuert dich an!"} ${when}</div>${isFriend(c.from) ? `<button class="btn sm ghost" onclick="K.cheer('${c.from}')">Zurück</button>` : `<button class="btn sm" onclick="K.addFriendUid('${c.from}','${e(c.name).replace(/'/g, "")}')">Auch hinzufügen</button>`}${x}</div>`;
   }
 
   function viewFriends() {
     const head = `<header class="page-h"><div><p class="eyebrow">Zusammen lernt es sich leichter</p><h1>Freunde</h1></div></header>`;
     if (!Cloud.enabled) return head + `<div class="card empty-s"><div class="big-ic">☁️</div><b>Für Freunde brauchst du ein Konto</b><p class="muted sm">Die Cloud ist noch nicht eingerichtet (siehe README → Firebase).</p></div>`;
     if (!Cloud.user) return head + `<div class="card fr-login"><div class="big-ic">🤝</div><h3>Melde dich an, um Freunde hinzuzufügen</h3>
-      <ul class="fr-feat"><li>${I("clock", 18)} Seht, wer gerade lernt – und lernt einfach mit</li><li>${I("bolt", 18)} Fordert euch zum Quiz-Duell heraus</li><li>${I("flame", 18)} Feuert euch an und vergleicht eure Streaks</li><li>${I("island", 18)} Besucht eure Inseln</li></ul>
+      <ul class="fr-feat"><li>${I("chat", 18)} Schreibt euch Nachrichten</li><li>${I("pass", 18)} Zeigt euch euren Lern- & Ordnungspass</li><li>${I("clock", 18)} Seht, wer gerade lernt – und lernt einfach mit</li><li>${I("bolt", 18)} Fordert euch zum Quiz-Duell heraus</li><li>${I("flame", 18)} Feuert euch an und vergleicht eure Streaks</li><li>${I("island", 18)} Besucht eure Inseln</li></ul>
       <button class="btn wide mt" onclick="K.login()">Anmelden / Registrieren</button><p class="xs muted mt-s">Dein Streak wird dann auch sicher gespeichert.</p></div>`;
     const code = Cloud.code(Cloud.user.uid);
     const fr = friendCache || [];
@@ -3559,18 +3658,19 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
         <div class="row gap mt-s"><input id="fcode" placeholder="Code eingeben" maxlength="6" autocapitalize="characters" style="text-transform:uppercase"><button class="btn" onclick="K.addFriend()">${I("plus", 16)} Hinzufügen</button></div>
       </div>
       ${live.length ? `<h2 class="sec">Lernt gerade</h2><div class="list">${live.map((f) => `<div class="live-card">${Avatar.svg(f.avatar, 48)}<div class="grow"><b>${e(f.name)}</b><div class="xs">🌱 pflanzt einen Baum · noch ${minsLeft(f)} Min.</div></div><button class="btn sm" onclick="K.joinFocus('${f.uid}')">Mitlernen</button></div>`).join("")}</div>` : ""}
-      ${cheerCache.length ? `<h2 class="sec">Nachrichten</h2><div class="msgs">${cheerCache.map(msgHtml).join("")}</div>` : ""}
+      ${cheerCache.length ? `<h2 class="sec">Nachrichten</h2><div class="msgs">${cheerCache.filter((c, i) => c.type !== "text" || cheerCache.findIndex((x) => x.type === "text" && x.from === c.from) === i).map(msgHtml).join("")}</div>` : ""}
       <h2 class="sec">Deine Freunde</h2>
       ${friendCache === null ? '<div class="card empty-s">Lade …</div>' : fr.length ? `<div class="fr-list">${fr.map((f) => `<div class="fr-card">
-          <div class="fr-top"><button class="fr-ava" onclick="K.friendIsland('${f.uid}')">${Avatar.svg(f.avatar, 58)}</button>
+          <div class="fr-top"><button class="fr-ava" onclick="K.pass('${f.uid}')" aria-label="Pass ansehen">${Avatar.svg(f.avatar, 58)}</button>
             <div class="grow"><b>${e(f.name)}</b><div class="xs muted">Level ${f.level || 1} · ${I("flame", 12)} ${f.streak || 0} Tage${f.lastGoal === U.today() ? " · Tagesziel ✅" : ""}</div>
             ${learning(f) ? `<div class="xs live-txt">🌱 lernt gerade · noch ${minsLeft(f)} Min.</div>` : ""}</div>
             <button class="icon-btn" onclick="K.removeFriend('${f.uid}')" aria-label="Entfernen">${I("more", 18)}</button></div>
           <div class="fr-btns">
+            <button onclick="K.chat('${f.uid}')">${I("chat", 20)}<span>Schreiben</span>${unreadFrom(f.uid) ? `<i class="badge-n">${unreadFrom(f.uid)}</i>` : ""}</button>
             <button onclick="${learning(f) ? `K.joinFocus('${f.uid}')` : `K.invite('${f.uid}')`}">${I("clock", 20)}<span>${learning(f) ? "Mitlernen" : "Zusammen lernen"}</span></button>
             <button onclick="K.duel('${f.uid}')">${I("bolt", 20)}<span>Quiz-Duell</span></button>
             <button onclick="K.cheer('${f.uid}')">${I("flame", 20)}<span>Anfeuern</span></button>
-            <button onclick="K.friendIsland('${f.uid}')">${I("island", 20)}<span>Insel</span></button>
+            <button onclick="K.pass('${f.uid}')">${I("pass", 20)}<span>Pass</span></button>
           </div></div>`).join("")}</div>` : `<div class="card empty-s"><span class="hand big">Noch keine Freunde hier.</span><p class="sm muted">Schick deinen Code an deine Klasse – oder tipp einen Code oben ein.</p></div>`}
       <h2 class="sec">Wochen-Rangliste</h2>
       <div class="rank-list">${rank.map((f, i) => `<div class="rank-row${f.me ? " me" : ""}"><b class="rank">${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</b>${Avatar.svg(f.avatar, 34)}<span class="grow">${e(f.name)}${f.me ? " (du)" : ""}</span><b>${f.week || 0} ${I("spark", 14)}</b></div>`).join("")}</div>`;
@@ -3595,8 +3695,9 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
     const f = (friendCache || []).find((x) => x.uid === uid); if (!f) return;
     const m = modal(`<p class="eyebrow">Zu Besuch</p><h2>${e(f.name)}s Insel</h2><div class="isle-big">${Island.svg({ xp: f.xp || 0, trees: f.trees || 0 })}</div>
       <p class="sm muted mt-s">Level ${f.level || 1} · ${f.streak || 0} Tage Streak · ${f.trees || 0} Bäume</p>
-      <div class="row gap mt"><button class="btn grow" data-a="cheer">${I("flame", 18)} Anfeuern</button><button class="btn ghost grow" data-a="duel">${I("bolt", 18)} Duell</button></div>`, { cls: "wide" });
+      <div class="row gap mt"><button class="btn grow" data-a="chat">${I("chat", 18)} Schreiben</button><button class="btn ghost grow" data-a="cheer">${I("flame", 18)} Anfeuern</button><button class="btn ghost grow" data-a="duel">${I("bolt", 18)} Duell</button></div>`, { cls: "wide" });
     $("[data-a=cheer]", m.el).onclick = () => { m.close(); K.cheer(uid); };
+    $("[data-a=chat]", m.el).onclick = () => { m.close(); K.chat(uid); };
     $("[data-a=duel]", m.el).onclick = () => { m.close(); K.duel(uid); };
   };
   K.addFriend = async () => {
@@ -3623,6 +3724,111 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
     try { await Cloud.send(uid, { name: S().profile.name, emoji: ["🔥", "💪", "⭐", "🚀"][Math.floor(Math.random() * 4)] }); toast("📣 Angefeuert!"); } catch (err) { toast("Fehler: " + err.message, "bad"); }
   };
   K.delMsg = async (id) => { cheerCache = cheerCache.filter((c) => c.id !== id); K.render(); try { await Cloud.delMsg(id); } catch (err) { } };
+
+  /* ---------- Chat mit Freund*innen ---------- */
+  let chatUid = null, chatDraw = null;
+  const isFriend = (uid) => S().friends.includes(uid);
+  const unreadFrom = (uid) => cheerCache.filter((c) => c.type === "text" && c.from === uid).length;
+  // empfangene Nachrichten in den Verlauf auf dem Gerät übernehmen und aus der Cloud löschen
+  function absorbChat(uid) {
+    const inbox = cheerCache.filter((c) => c.type === "text" && c.from === uid);
+    if (!inbox.length) return false;
+    const chats = (S().chats = S().chats || {}), list = (chats[uid] = chats[uid] || []);
+    inbox.forEach((c) => { if (!list.some((x) => x.id === c.id)) list.push({ id: c.id, me: false, text: String(c.text || "").slice(0, 500), at: c.at }); });
+    list.sort((a, b) => a.at - b.at);
+    if (list.length > 300) list.splice(0, list.length - 300);
+    cheerCache = cheerCache.filter((c) => !inbox.includes(c));
+    save();
+    inbox.forEach((c) => Cloud.delMsg(c.id).catch(() => { }));
+    return true;
+  }
+  const hhmm = (at) => { const d = U.now(at); return U.pad(d.getHours()) + ":" + U.pad(d.getMinutes()); };
+  K.chat = (uid) => {
+    const f = (friendCache || []).find((x) => x.uid === uid) || { uid, name: (cheerCache.find((c) => c.from === uid) || {}).name || "Freund*in" };
+    absorbChat(uid);
+    const QUICK = ["👍", "😂", "❤️", "🔥", "💪", "📚", "🤔", "😴", "🎉", "🙈"];
+    const m = modal(`<div class="chat-h">${Avatar.svg(f.avatar, 44)}<div class="grow"><b>${e(f.name)}</b><div class="xs muted" id="chst">${learning(f) ? "🌱 lernt gerade" : isFriend(uid) ? "Freund*in" : "Noch nicht befreundet"}</div></div></div>
+      <div class="chat-list" id="chl"></div>
+      ${isFriend(uid) ? "" : `<div class="chat-warn xs">${e(f.name)} ist noch nicht in deiner Freundesliste. <button class="linkish" id="chadd">Hinzufügen</button></div>`}
+      <div class="chat-quick">${QUICK.map((q) => `<button data-q="${q}">${q}</button>`).join("")}</div>
+      <form class="chat-in" id="chf"><input id="cht" maxlength="500" placeholder="Nachricht schreiben …" autocomplete="off" enterkeyhint="send"><button class="btn" aria-label="Senden">${I("next", 18)}</button></form>
+      <p class="xs muted center mt-s">Schreib nur Leuten, die du wirklich kennst. Jemand ist gemein? Tipp bei Freunde auf ··· → Entfernen und sag es einem Erwachsenen.</p>`,
+      { cls: "wide chat-m", onClose: () => { chatUid = null; chatDraw = null; K.render(); } });
+    chatUid = uid;
+    chatDraw = () => {
+      const list = (S().chats || {})[uid] || [];
+      let lastDay = "";
+      $("#chl", m.el).innerHTML = list.length ? list.map((x) => {
+        const day = U.dkey(U.now(x.at)), head = day !== lastDay ? `<div class="chat-day">${day === U.today() ? "Heute" : U.fmtD(day, true)}</div>` : "";
+        lastDay = day;
+        return head + `<div class="bub ${x.me ? "me" : "they"}${/^\p{Extended_Pictographic}{1,3}$/u.test(x.text) ? " emo" : ""}">${e(x.text)}<small>${hhmm(x.at)}${x.me && x.fail ? " ⚠️" : ""}</small></div>`;
+      }).join("") : `<div class="chat-empty"><span class="hand big">Sag hallo! 👋</span></div>`;
+      const l = $("#chl", m.el); l.scrollTop = l.scrollHeight;
+    };
+    chatDraw();
+    const inp = $("#cht", m.el);
+    $$("[data-q]", m.el).forEach((b) => (b.onclick = () => { inp.value += b.dataset.q; inp.focus(); }));
+    if ($("#chadd", m.el)) $("#chadd", m.el).onclick = () => { K.addFriendUid(uid, f.name); $(".chat-warn", m.el).remove(); };
+    $("#chf", m.el).onsubmit = async (ev) => {
+      ev.preventDefault();
+      const text = inp.value.trim().slice(0, 500); if (!text) return;
+      inp.value = "";
+      const msg = { id: U.id("m"), me: true, text, at: Date.now() };
+      const chats = (S().chats = S().chats || {}); (chats[uid] = chats[uid] || []).push(msg);
+      S().game.stats.msgs = (S().game.stats.msgs || 0) + 1;
+      save(); chatDraw();
+      try { await Cloud.send(uid, { type: "text", name: S().profile.name, text }); }
+      catch (err) { msg.fail = true; save(); chatDraw(); toast("Nicht gesendet: " + err.message, "bad"); }
+    };
+  };
+  K.addFriendUid = (uid, name) => {
+    if (!isFriend(uid)) S().friends.push(uid);
+    save(); Store.checkBadges(); startWatch(); loadFriends();
+    toast("🤝 " + (name || "Freund*in") + " hinzugefügt!");
+  };
+
+  /* ---------- Lern- & Ordnungspass ---------- */
+  function passHtml(p, info, own) {
+    const nr = (own && Cloud.user ? Cloud.code(Cloud.user.uid) : p.code) || "KOMPASS";
+    const stamp = (s) => {
+      const n = s.n(info), got = n >= s.goal;
+      return `<div class="pstamp${got ? " got" : ""}" style="--rot:${(s.id.charCodeAt(2) % 7) * 3 - 9}deg"><div class="st-ring"><span>${got ? s.ic : "·"}</span></div><b>${e(s.name)}</b>${got ? "" : `<small>${Math.min(n, s.goal)} / ${s.goal}</small>`}</div>`;
+    };
+    const page = (cat, title, ic, rows) => {
+      const st = Store.STAMPS.filter((s) => s.cat === cat), got = st.filter((s) => s.n(info) >= s.goal).length;
+      return `<div class="pass-page ${cat}"><div class="pp-h"><span>${ic}</span><b>${title}</b><small>${got} / ${st.length} Stempel</small></div>
+        <div class="pp-rows">${rows.map(([k, v]) => `<div><small>${k}</small><b>${v}</b></div>`).join("")}</div>
+        <div class="stamps">${st.map(stamp).join("")}</div></div>`;
+    };
+    const name = (p.name || "Schüler*in").toUpperCase().replace(/[^A-ZÄÖÜ]/g, "<");
+    const acc = info.answered ? Math.round((info.correct / info.answered) * 100) + " %" : "–";
+    return `<div class="pass">
+      <div class="pass-cover"><span class="pc-logo">${I("compass", 22)}</span><div><small>Kompass · Gymnasium</small><b>Lern- & Ordnungspass</b></div></div>
+      <div class="pass-id">
+        <div class="pass-photo">${Avatar.svg(p.avatar, 92)}</div>
+        <div class="pass-fields">
+          <div><small>Name</small><b>${e(p.name || "Schüler*in")}</b></div>
+          <div class="row gap"><div><small>Klasse</small><b>${e(p.grade || "–")}</b></div><div><small>Level</small><b>${p.level || 1}</b></div><div><small>Pass-Nr.</small><b>${e(nr)}</b></div></div>
+          <div><small>Dabei seit</small><b>${U.fmtD(info.since)}</b></div>
+        </div>
+      </div>
+      ${page("learn", "Lernpass", "📚", [["Fragen", info.answered], ["richtig", acc], ["Lernschritte", info.steps], ["Streak", info.streak + " 🔥"], ["Rekord", info.best + " Tage"], ["Fokus", info.focus + " Min."]])}
+      ${page("order", "Ordnungspass", "🗂️", [["Blätter", info.scans], ["Hefter", info.hefter], ["Hausaufgaben", info.hw], ["Haushalt", info.chores], ["Tests", info.tests], ["Stunden", info.lessons]])}
+      <div class="pass-mrz">P&lt;KOMPASS&lt;&lt;${e(name.slice(0, 18))}${"&lt;".repeat(Math.max(2, 20 - name.length))}<br>${e(nr)}&lt;&lt;L${info.best}&lt;O${info.chores}&lt;&lt;${(info.since || "").replace(/-/g, "")}</div>
+    </div>`;
+  }
+  K.pass = (uid) => {
+    if (uid) {
+      const f = (friendCache || []).find((x) => x.uid === uid); if (!f) return;
+      if (!f.pass) return toast(f.name + " muss Kompass einmal neu öffnen, dann ist der Pass da.", "bad");
+      const m = modal(passHtml(f, f.pass, false) + `<div class="row gap mt"><button class="btn grow" data-a="chat">${I("chat", 18)} Schreiben</button><button class="btn ghost grow" data-a="isle">${I("island", 18)} Insel</button></div>`, { cls: "wide pass-m" });
+      $("[data-a=chat]", m.el).onclick = () => { m.close(); K.chat(uid); };
+      $("[data-a=isle]", m.el).onclick = () => { m.close(); K.friendIsland(uid); };
+      return;
+    }
+    const p = S().profile;
+    const m = modal(passHtml({ ...p, level: Store.level().lvl }, Store.passInfo(), true) + `<p class="xs muted center mt">Stempel sammelst du beim Lernen und Ordnung-Halten: Blätter abheften, Hausaufgaben und Haushalt abhaken, Lernwege schaffen.${Cloud.user ? " Deine Freunde können deinen Pass sehen." : ""}</p>`, { cls: "wide pass-m" });
+  };
 
   /* ---------- Zusammen lernen ---------- */
   K.invite = (uid) => {
