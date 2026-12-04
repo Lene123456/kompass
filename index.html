@@ -768,6 +768,10 @@ a.item:hover, button.item:hover { border-color: var(--ink); }
 .pass-mrz { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; letter-spacing: .12em; padding: 10px 16px; color: #5c5570; background: #f3ecdb; word-break: break-all; line-height: 1.6; }
 @media (max-width: 380px) { .stamps { grid-template-columns: repeat(3, 1fr); } }
 
+.tl-gap { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 2px 0 10px 64px; padding: 6px 12px; border-radius: 99px; border: 2px dashed var(--coral); color: var(--coral); font-weight: 900; font-size: 14px; background: #e8613c12; }
+.tl-gap small { color: var(--mut); font-weight: 700; font-size: 12px; }
+.clock-now { font-family: var(--sans); font-size: 13px; font-weight: 800; color: var(--coral); background: #e8613c14; border-radius: 99px; padding: 3px 9px; vertical-align: middle; display: inline-flex; align-items: center; gap: 4px; }
+
 </style>
 </head>
 <body>
@@ -1809,7 +1813,10 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
   function timeline(day) {
     const st = S().settings, R = st.routine || {}, items = [];
     const at = (key, def) => (R[key] && R[key].t ? U.toMin(R[key].t) : def);
-    const wake = at("wake", wakeTime(day)), ls = lessons(day);
+    const ls = lessons(day);
+    // Feste Uhrzeit für „Los zur Schule“ → Aufstehen rechnet sich davon rückwärts
+    const leaveFix = ls.length && R.leave && R.leave.t && !st.wakeOverride ? U.toMin(R.leave.t) - (+st.morning || 45) + 5 : null;
+    const wake = at("wake", leaveFix != null ? leaveFix : wakeTime(day));
     items.push({ key: "wake", t: wake, ic: "☀️", title: "Aufstehen", kind: "life", note: "Fenster auf, Wasser trinken, los geht's!" });
     items.push({ key: "breakfast", t: at("breakfast", wake + 15), ic: "🥣", title: "Frühstück", kind: "life" });
     S().meds.forEach((m) => {
@@ -1832,6 +1839,7 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
         items.push({ t: U.toMin(l.s), end: U.toMin(l.e), ic: s.icon, title: s.name, kind: "lesson", sub: s.id, color: s.color, note: (l.double ? l.n + ".–" + l.n2 + ". Stunde" : l.n + ". Stunde") + (l.room ? " · Raum " + l.room : "") });
       });
       const home = at("lunch", sEnd + (+st.travel || 0));
+      if (home - sEnd >= 10) items.push({ t: sEnd, end: home, ic: "🚌", title: "Heimweg", kind: "life", trav: true, note: "Schulschluss – ab nach Hause." });
       items.push({ key: "lunch", t: home, end: home + (+st.lunch || 60), ic: "🍝", title: "Mittagessen & Pause", kind: "life", note: "Kurz abschalten – das Gehirn braucht Pausen." });
       free = home + (+st.lunch || 60);
     } else {
@@ -3189,7 +3197,7 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
 
       ${meds.length ? `<h2 class="sec mt-l">Medikamente</h2><div class="meds">${meds.map((m) => `<button class="med${log[m.id] ? " taken" : ""}" onclick="K.takeMed('${m.id}')"><span class="med-c">${log[m.id] ? I("check", 20) : I("pill", 20)}</span><span class="grow"><b>${e(m.name)}</b>${m.dose ? " · " + e(m.dose) : ""}<br><small>${m.time} Uhr${m.note ? " · " + e(m.note) : ""}</small></span></button>`).join("")}</div>` : ""}
 
-      <div class="row between mt-l"><h2 class="sec">Dein Tag${isToday ? "" : " – " + U.fmtD(dayView)}</h2><a class="sm" href="#/woche">Stundenplan ${I("next", 14)}</a></div>
+      <div class="row between mt-l"><h2 class="sec">Dein Tag${isToday ? ` <span class="clock-now">${I("clock", 15)} ${U.toTime(U.nowMin())} Uhr</span>` : " – " + U.fmtD(dayView)}</h2><a class="sm" href="#/woche">Stundenplan ${I("next", 14)}</a></div>
       ${timelineHtml(dayView)}
     `;
   }
@@ -3200,11 +3208,15 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
     let nowPlaced = false;
     const html = items.map((it, i) => {
       const nextT = items[i + 1] ? items[i + 1].t : 1440;
-      const cur = isToday && now >= it.t && now < Math.max(nextT, it.end || 0);
-      const past = isToday && !cur && now >= (it.end || nextT);
+      // „jetzt“ nur, solange der Eintrag wirklich läuft (bis zu seinem Ende)
+      const endT = it.end || nextT;
+      const cur = isToday && !nowPlaced && now >= it.t && now < endT;
+      const past = isToday && !cur && now >= endT;
       let marker = "";
-      if (cur && !nowPlaced) { nowPlaced = true; }
-      const edit = it.key ? `K.editRoutine('${it.key}')` : it.ev ? `K.editEvent('${it.ev}')` : it.chore ? `K.editChore('${it.chore}')` : it.kind === "lesson" ? "location.hash='#/woche'" : "";
+      if (cur) nowPlaced = true;
+      // Lücke bis zum nächsten Eintrag: Jetzt-Linie anzeigen
+      else if (isToday && !nowPlaced && now >= endT && now < nextT) { nowPlaced = true; marker = `<div class="tl-gap" id="tlnow"><span>Jetzt · ${U.toTime(now)}</span><small>als Nächstes: ${items[i + 1] ? e(items[i + 1].title) + " um " + U.toTime(nextT) : "Feierabend"}</small></div>`; }
+      const edit = it.key ? `K.editRoutine('${it.key}')` : it.ev ? `K.editEvent('${it.ev}')` : it.chore ? `K.editChore('${it.chore}')` : it.trav ? "K.editTravel()" : it.kind === "lesson" ? "location.hash='#/woche'" : "";
       return `<div class="tl ${it.kind}${cur ? " now" : ""}${past ? " past" : ""}${edit ? " tap" : ""}" ${it.color ? `style="--c:${it.color}"` : ""} ${cur ? 'id="tlnow"' : ""} ${edit ? `onclick="if(!event.target.closest('button'))${edit}"` : ""}>
         <div class="tl-t">${U.toTime(it.t)}${it.end ? `<small>${U.toTime(it.end)}</small>` : ""}</div>
         <div class="tl-dot">${it.ic}</div>
@@ -3212,7 +3224,7 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
           ${it.kind === "med" ? `<button class="btn sm mt-s ${log[it.med] ? "ok-b" : ""}" onclick="K.takeMed('${it.med}')">${log[it.med] ? "✓ genommen" : "Genommen?"}</button>` : ""}
           ${it.kind === "learn" && isToday && it.key === "learn" ? `<button class="btn sm mt-s" onclick="K.startNext()">Jetzt loslegen ›</button>` : ""}
           ${it.kind === "chore" ? `<button class="btn sm mt-s ${it.done ? "ok-b" : "ghost"}" onclick="K.doChore('${it.chore}')">${it.done ? "✓ erledigt" : "Erledigt?"}</button>` : ""}
-        </div>${marker}</div>`;
+        </div></div>${marker}`;
     }).join("");
     const noTT = ![1, 2, 3, 4, 5].some((d) => (S().timetable[d] || []).some((c) => c && c.sub));
     return `${noTT ? `<div class="hint">💡 Trag deinen <a href="#/woche">Stundenplan</a> ein – dann kennt Kompass deine Unterrichtszeiten und plant den Tag perfekt.</div>` : ""}<div class="timeline">${html}</div>
@@ -3252,6 +3264,15 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
       });
       S().settings.routine = nr; save(); m.close(); K.render(); toast("Gespeichert ✅");
     };
+  };
+  K.editTravel = () => {
+    const m = modal(`<p class="eyebrow">Tagesablauf</p><h2>🚌 Schulweg</h2>
+      <label>Wie lange brauchst du von der Schule nach Hause? (Minuten)<input type="number" id="trv" min="0" max="120" step="5" value="${S().settings.travel}"></label>
+      <p class="xs muted mt-s">Danach kommt das Mittagessen. Gilt auch für den Weg morgens zur Schule.</p>
+      <button class="btn wide mt" id="trok">${I("check", 18)} Speichern</button>`);
+    $("#trok", m.el).onclick = () => { S().settings.travel = Math.max(0, +$("#trv", m.el).value || 0);
+      const R = S().settings.routine || {}; if (R.lunch && R.lunch.t) R.lunch.t = ""; // Mittagessen wieder automatisch nach dem Heimweg
+      save(); m.close(); K.render(); toast("Gespeichert ✅"); };
   };
   K.editRoutine = (key) => {
     const r = Plan.ROUTINE.find((x) => x.key === key); if (!r) return;
@@ -4066,9 +4087,18 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
     if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.ready.then((r) => r.showNotification(title, { body, icon: "icon.svg", badge: "icon.svg" }));
     else new Notification(title, { body, icon: "icon.svg" });
   }
+  // Tagesplan immer mit der aktuellen Uhrzeit: jede Minute und beim Zurückkehren in die App neu zeichnen
+  function liveClock() {
+    if ((route()[0] || "heute") !== "heute" || document.querySelector(".modal-wrap")) return;
+    if (document.activeElement && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) return;
+    const y = scrollY; K.render(); scrollTo(0, y);
+  }
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && S().onboarded) { lastMin = U.nowMin(); if (dayView < U.today()) dayView = U.today(); liveClock(); } });
+  window.addEventListener("pageshow", (ev) => { if (ev.persisted && S().onboarded) liveClock(); });
   let lastMin = -1;
   setInterval(() => {
     const n = U.nowMin(); if (n === lastMin || !S().onboarded) return; lastMin = n;
+    liveClock();
     if (n === 0) { const r = Store.checkStreak(); if (r) streakMsg(r); Plan.rollover(); K.render(); }
     Plan.timeline(U.today()).forEach((it) => {
       if (it.t !== n) return;
