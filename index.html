@@ -817,14 +817,23 @@ window.FIREBASE_CONFIG = {
   const U = {
     id: (p = "") => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7),
     pad: (n) => String(n).padStart(2, "0"),
-    dkey(d = new Date()) { return d.getFullYear() + "-" + U.pad(d.getMonth() + 1) + "-" + U.pad(d.getDate()); },
+    // Immer deutsche Zeit (Europe/Berlin), egal wie das Gerät eingestellt ist
+    now(t) {
+      const d = t ? new Date(t) : new Date();
+      try {
+        const p = {}; new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Berlin", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23" })
+          .formatToParts(d).forEach((x) => (p[x.type] = +x.value));
+        return new Date(p.year, p.month - 1, p.day, p.hour % 24, p.minute, p.second);
+      } catch (err) { return d; }
+    },
+    dkey(d = U.now()) { return d.getFullYear() + "-" + U.pad(d.getMonth() + 1) + "-" + U.pad(d.getDate()); },
     parseD(k) { const [y, m, d] = k.split("-").map(Number); return new Date(y, m - 1, d); },
     addDays(k, n) { const d = U.parseD(k); d.setDate(d.getDate() + n); return U.dkey(d); },
     diffDays(a, b) { return Math.round((U.parseD(b) - U.parseD(a)) / 864e5); },
     today: () => U.dkey(),
     toMin(t) { if (!t) return 0; const [h, m] = t.split(":").map(Number); return h * 60 + (m || 0); },
     toTime(min) { min = ((Math.round(min) % 1440) + 1440) % 1440; return U.pad(Math.floor(min / 60)) + ":" + U.pad(min % 60); },
-    nowMin() { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); },
+    nowMin() { const d = U.now(); return d.getHours() * 60 + d.getMinutes(); },
     weekday(k) { return U.parseD(k).getDay(); }, // 0 = So
     WD: ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"],
     WDL: ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"],
@@ -1209,7 +1218,7 @@ ${accSvg(a.acc, hc)}
   function wilted(x, y) { return `<g transform="translate(${x} ${y})"><path d="M0 0 v-8 M0 -6 l-5 -4 M0 -8 l4 -5" stroke="#9b8466" stroke-width="2" stroke-linecap="round"/></g>`; }
 
   function svg(opts = {}) {
-    const h = new Date().getHours();
+    const h = U.now().getHours();
     const night = opts.night != null ? opts.night : h >= 20 || h < 6;
     const eve = !night && (h >= 17 || h < 8);
     const sky = night ? ["#1d2150", "#3a3f7a"] : eve ? ["#ffb88a", "#ffe1bd"] : ["#8fd0ef", "#d8f1fb"];
@@ -2023,7 +2032,7 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
     "Jede Flamme zählt. 🔥",
     "Pausen sind kein Faulsein – sie machen dich schneller."
   ];
-  const quote = () => QUOTES[(new Date().getDate() + new Date().getMonth() * 3) % QUOTES.length];
+  const quote = () => QUOTES[(U.now().getDate() + U.now().getMonth() * 3) % QUOTES.length];
 
   window.UI = { $, $$, md, modal, closeAll, confirmBox, toast, confetti, celebrate, subjChip, ring, quote, e };
 })();
@@ -3007,7 +3016,7 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
   /* ================== HEUTE ================== */
   function viewToday() {
     const p = S().profile, g = S().game, t0 = U.today(), isToday = dayView === t0;
-    const h = new Date().getHours();
+    const h = U.now().getHours();
     const hello = h < 11 ? "Guten Morgen" : h < 17 ? "Hallo" : "Guten Abend";
     const todayXp = g.dayXp[t0] || 0, goal = S().settings.dailyGoal;
     const tasks = Plan.tasksFor(dayView);
@@ -3353,7 +3362,7 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
 
   /* ================== WOCHE / STUNDENPLAN ================== */
   function viewWeek() {
-    const P = S().periods, days = [1, 2, 3, 4, 5], wdNow = new Date().getDay();
+    const P = S().periods, days = [1, 2, 3, 4, 5], wdNow = U.now().getDay();
     const t0 = U.today();
     const monday = U.addDays(t0, -((wdNow + 6) % 7));
     const tests = S().tests.filter((t) => t.date >= monday && t.date <= U.addDays(monday, 13)).sort((a, b) => (a.date < b.date ? -1 : 1));
@@ -3517,7 +3526,7 @@ Erstelle 10-25 abwechslungsreiche Fragen, wie sie in einem Test vorkommen könnt
 
   function msgHtml(c) {
     const x = `<button class="icon-btn sm-x" onclick="K.delMsg('${c.id}')" aria-label="Löschen">${I("x", 16)}</button>`;
-    const when = `<small class="muted">${U.fmtD(new Date(c.at).toISOString().slice(0, 10))}</small>`;
+    const when = `<small class="muted">${U.fmtD(U.dkey(U.now(c.at)))}</small>`;
     if (c.type === "invite") {
       const fresh = Date.now() - c.at < 20 * 60000;
       return `<div class="msg invite"><span class="msg-ic">📚</span><div class="grow"><b>${e(c.name)}</b> lädt dich ein: <b>${c.min} Min.</b> zusammen lernen ${when}</div>${fresh ? `<button class="btn sm" onclick="K.acceptInvite('${c.id}')">Mitmachen</button>` : ""}${x}</div>`;
